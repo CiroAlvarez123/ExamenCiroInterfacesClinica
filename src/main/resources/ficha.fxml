@@ -127,8 +127,15 @@
 
             </TableView>
 
-            <Label fx:id="lblTotalMascota"
-                   styleClass="subtitulo"/>
+            <HBox spacing="30" alignment="CENTER_LEFT">
+
+                <Label fx:id="lblNumeroVisitas"
+                       styleClass="subtitulo"/>
+
+                <Label fx:id="lblTotalMascota"
+                       styleClass="subtitulo"/>
+
+            </HBox>
 
             <Label text="Registrar nueva visita"
                    styleClass="subtitulo"/>

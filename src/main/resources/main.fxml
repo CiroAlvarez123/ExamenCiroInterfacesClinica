@@ -110,8 +110,15 @@
 
             </HBox>
 
-            <Label fx:id="lblTotalClinica"
-                   styleClass="subtitulo"/>
+            <HBox spacing="30">
+
+                <Label fx:id="lblVisitasClinica"
+                       styleClass="subtitulo"/>
+
+                <Label fx:id="lblTotalClinica"
+                       styleClass="subtitulo"/>
+
+            </HBox>
 
         </VBox>
     </bottom>

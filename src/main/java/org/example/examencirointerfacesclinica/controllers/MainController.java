@@ -48,6 +48,9 @@ public class MainController {
     private Label lblTotalClinica;
 
     @FXML
+    private Label lblVisitasClinica;
+
+    @FXML
     private TextField txtBuscar;
 
     @FXML
@@ -141,8 +144,14 @@ public class MainController {
                 "Aves: " + service.contarEspecie("Ave")
         );
 
+        lblVisitasClinica.setText(
+                "Visitas totales: " +
+                        service.numeroVisitasClinica()
+        );
+
         lblTotalClinica.setText(
-                "Total facturado: " + service.totalClinica() + " €"
+                "Total facturado: " +
+                        service.totalClinica() + " €"
         );
     }
 

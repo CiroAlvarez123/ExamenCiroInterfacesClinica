@@ -81,6 +81,23 @@ public class MascotaService {
         notificarCambio();
     }
 
+    public int numeroVisitas(Mascota mascota) {
+
+        return mascota.getVisitas().size();
+    }
+
+    public int numeroVisitasClinica() {
+
+        int contador = 0;
+
+        for (Mascota mascota : dao.listar()) {
+
+            contador += numeroVisitas(mascota);
+        }
+
+        return contador;
+    }
+
     public void registrarVisita(Mascota mascota,
                                 LocalDate fecha,
                                 String motivo,

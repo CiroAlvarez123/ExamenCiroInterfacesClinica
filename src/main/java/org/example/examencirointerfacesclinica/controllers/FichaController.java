@@ -38,6 +38,9 @@ public class FichaController {
     private TextField txtUltimaVisita;
 
     @FXML
+    private Label lblNumeroVisitas;
+
+    @FXML
     private DatePicker dateVisita;
 
     @FXML
@@ -126,6 +129,11 @@ public class FichaController {
 
             txtUltimaVisita.setText("");
         }
+
+        lblNumeroVisitas.setText(
+                "Número de visitas: " +
+                        service.numeroVisitas(mascota)
+        );
 
         lblTotalMascota.setText(
                 "Total facturado: " +
