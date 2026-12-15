@@ -4,6 +4,10 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ButtonBar;
+
 
 public class Navigation {
 
@@ -31,5 +35,38 @@ public class Navigation {
                         org.example.examencirointerfacesclinica.App.class.getResource("/logo.png").toExternalForm()
                 )
         );
+    }
+
+    public static boolean confirmar(String mensaje) {
+
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+
+        alert.setHeaderText(null);
+        alert.setTitle("Confirmación");
+        alert.setContentText(mensaje);
+
+        ButtonType okButton =
+                new ButtonType("Sí", ButtonBar.ButtonData.YES);
+
+        ButtonType noButton =
+                new ButtonType("No", ButtonBar.ButtonData.NO);
+
+        alert.getButtonTypes().setAll(okButton, noButton);
+
+        var resultado = alert.showAndWait();
+
+        return resultado.isPresent() &&
+                resultado.get() == okButton;
+    }
+
+    public static void error(String mensaje) {
+
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+
+        alert.setHeaderText(null);
+        alert.setTitle("Error");
+        alert.setContentText(mensaje);
+
+        alert.showAndWait();
     }
 }

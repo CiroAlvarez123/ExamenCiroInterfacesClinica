@@ -3,7 +3,7 @@ package org.example.examencirointerfacesclinica.controllers;
 import org.example.examencirointerfacesclinica.App;
 import org.example.examencirointerfacesclinica.models.Mascota;
 import org.example.examencirointerfacesclinica.service.MascotaService;
-
+import org.example.examencirointerfacesclinica.Navigation;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -55,7 +55,7 @@ public class MainController {
                 new PropertyValueFactory<>("ultimaVisita")
         );
 
-        // Opciones del desplegable
+
         choiceEspecie.setItems(
                 FXCollections.observableArrayList(
                         "Todas", "Perro", "Gato", "Conejo", "Ave"
@@ -64,14 +64,14 @@ public class MainController {
 
         choiceEspecie.setValue("Todas");
 
-        // Escuchar cambios en el campo de búsqueda
+
         txtBuscar.textProperty().addListener(
                 (observable, anterior, nuevo) -> {
                     actualizarListado();
                 }
         );
 
-        // Escuchar cambios en el desplegable
+
         choiceEspecie.getSelectionModel()
                 .selectedItemProperty().addListener(
                         (observable, anterior, nuevo) -> {
@@ -92,5 +92,29 @@ public class MainController {
                         )
                 )
         );
+    }
+
+    @FXML
+    private void borrarMascota() {
+
+        Mascota seleccionada =
+                tablaMascotas.getSelectionModel()
+                        .getSelectedItem();
+
+        if (seleccionada == null) {
+
+            Navigation.error("Selecciona una mascota.");
+
+            return;
+        }
+
+        if (Navigation.confirmar(
+                "¿Deseas eliminar a " +
+                        seleccionada.getNombre() + "?")) {
+
+            service.eliminar(seleccionada);
+
+            actualizarListado();
+        }
     }
 }

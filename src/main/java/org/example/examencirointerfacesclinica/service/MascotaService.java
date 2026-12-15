@@ -1,8 +1,8 @@
 package org.example.examencirointerfacesclinica.service;
 
-
 import org.example.examencirointerfacesclinica.DAO.MascotaDAO;
 import org.example.examencirointerfacesclinica.models.Mascota;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,5 +35,9 @@ public class MascotaService {
         }
 
         return resultado;
+    }
+
+    public void eliminar(Mascota mascota) {
+        dao.eliminar(mascota);
     }
 }

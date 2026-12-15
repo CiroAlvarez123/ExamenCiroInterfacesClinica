@@ -79,4 +79,8 @@ public class MascotaDAO {
     public List<Mascota> listar() {
         return mascotas;
     }
+
+    public void eliminar(Mascota mascota) {
+        mascotas.remove(mascota);
+    }
 }
