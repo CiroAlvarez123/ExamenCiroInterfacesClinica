@@ -6,6 +6,7 @@ import org.example.examencirointerfacesclinica.models.Visita;
 import javafx.beans.property.SimpleIntegerProperty;
 import java.util.ArrayList;
 import java.util.List;
+import java.time.LocalDate;
 
 public class MascotaService {
 
@@ -38,6 +39,46 @@ public class MascotaService {
         }
 
         return resultado;
+    }
+
+    public int proximoId() {
+        return dao.proximoId();
+    }
+
+    public void alta(String nombre,
+                     String especie,
+                     LocalDate nacimiento,
+                     String dueno,
+                     String telefono) {
+
+        if (nombre.trim().isEmpty() ||
+                especie == null ||
+                dueno.trim().isEmpty()) {
+
+            throw new IllegalArgumentException(
+                    "Nombre, especie y dueño son obligatorios."
+            );
+        }
+
+        if (!telefono.matches("[0-9]*")) {
+
+            throw new IllegalArgumentException(
+                    "El teléfono solo admite números."
+            );
+        }
+
+        Mascota mascota = new Mascota(
+                dao.generarId(),
+                nombre.trim(),
+                especie,
+                nacimiento,
+                dueno.trim(),
+                telefono
+        );
+
+        dao.guardar(mascota);
+
+        notificarCambio();
     }
 
     public SimpleIntegerProperty cambiosProperty() {

@@ -7,7 +7,7 @@ import javafx.stage.Stage;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ButtonBar;
-
+import javafx.stage.Modality;
 
 public class Navigation {
 
@@ -68,5 +68,20 @@ public class Navigation {
         alert.setContentText(mensaje);
 
         alert.showAndWait();
+    }
+
+    public static void abrirModal(Stage propietario,
+                                  Parent root,
+                                  String titulo) {
+
+        Stage stage = new Stage();
+
+        stage.initOwner(propietario);
+
+        stage.initModality(Modality.WINDOW_MODAL);
+
+        preparar(stage, root, titulo);
+
+        stage.showAndWait();
     }
 }

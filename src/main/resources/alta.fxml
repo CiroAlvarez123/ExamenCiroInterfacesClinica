@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.examencirointerfacesclinica.controllers.AltaController"
+            prefWidth="650"
+            prefHeight="600">
+
+    <top>
+        <HBox spacing="15" styleClass="cabecera">
+
+            <ImageView fitHeight="64" preserveRatio="true">
+                <image>
+                    <Image url="@logo.png"/>
+                </image>
+            </ImageView>
+
+            <VBox spacing="4">
+
+                <Label text="Clínica Huellas"
+                       styleClass="titulo"/>
+
+            </VBox>
+
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="20" styleClass="contenido">
+
+            <Label text="Alta de mascota"
+                   styleClass="subtitulo"/>
+
+            <GridPane hgap="15" vgap="15">
+
+                <Label text="ID:"
+                       GridPane.rowIndex="0"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtId"
+                           editable="false"
+                           GridPane.rowIndex="0"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Nombre *:"
+                       GridPane.rowIndex="1"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtNombre"
+                           GridPane.rowIndex="1"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Especie *:"
+                       GridPane.rowIndex="2"
+                       GridPane.columnIndex="0"/>
+
+                <ChoiceBox fx:id="choiceEspecie"
+                           prefWidth="250"
+                           GridPane.rowIndex="2"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Fecha de nacimiento:"
+                       GridPane.rowIndex="3"
+                       GridPane.columnIndex="0"/>
+
+                <DatePicker fx:id="dateNacimiento"
+                            prefWidth="250"
+                            GridPane.rowIndex="3"
+                            GridPane.columnIndex="1"/>
+
+                <Label text="Nombre del dueño *:"
+                       GridPane.rowIndex="4"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtDueno"
+                           GridPane.rowIndex="4"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Teléfono:"
+                       GridPane.rowIndex="5"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtTelefono"
+                           GridPane.rowIndex="5"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Última visita:"
+                       GridPane.rowIndex="6"
+                       GridPane.columnIndex="0"/>
+
+                <DatePicker fx:id="dateUltimaVisita"
+                            disable="true"
+                            prefWidth="250"
+                            GridPane.rowIndex="6"
+                            GridPane.columnIndex="1"/>
+
+            </GridPane>
+
+            <Label text="* Campos obligatorios"/>
+
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="15"
+              alignment="CENTER_RIGHT"
+              styleClass="contenido">
+
+            <Button text="Cancelar"
+                    onAction="#cancelar"/>
+
+            <Button text="Guardar"
+                    styleClass="destacado"
+                    onAction="#guardar"/>
+
+        </HBox>
+    </bottom>
+
+</BorderPane>

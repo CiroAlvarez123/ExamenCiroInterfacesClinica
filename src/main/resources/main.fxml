@@ -23,8 +23,6 @@
                 <Label text="Clínica Huellas"
                        styleClass="titulo"/>
 
-                <Label text="NOMBRE Y APELLIDOS"/>
-
             </VBox>
 
         </HBox>
@@ -79,6 +77,12 @@
                 <Button text="Borrar mascota"
                         styleClass="destacado"
                         onAction="#borrarMascota"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button text="Añadir"
+                        styleClass="destacado"
+                        onAction="#abrirAlta"/>
 
             </HBox>
 

@@ -8,7 +8,9 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-
+import javafx.fxml.FXMLLoader;
+import javafx.stage.Stage;
+import java.io.IOException;
 import java.time.LocalDate;
 
 public class MainController {
@@ -162,5 +164,20 @@ public class MainController {
 
             service.eliminar(seleccionada);
         }
+    }
+    @FXML
+    private void abrirAlta() throws IOException {
+
+        FXMLLoader loader =
+                Navigation.cargar("alta.fxml");
+
+        Stage propietario = (Stage)
+                tablaMascotas.getScene().getWindow();
+
+        Navigation.abrirModal(
+                propietario,
+                loader.load(),
+                "Alta de mascota"
+        );
     }
 }

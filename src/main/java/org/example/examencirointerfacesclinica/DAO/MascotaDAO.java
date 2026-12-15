@@ -9,6 +9,7 @@ import java.util.List;
 public class MascotaDAO {
 
     private List<Mascota> mascotas = new ArrayList<>();
+    private int siguienteId = 7;
 
     public MascotaDAO() {
 
@@ -74,6 +75,17 @@ public class MascotaDAO {
         mascotas.add(m4);
         mascotas.add(m5);
         mascotas.add(m6);
+    }
+    public int proximoId() {
+        return siguienteId;
+    }
+
+    public int generarId() {
+        return siguienteId++;
+    }
+
+    public void guardar(Mascota mascota) {
+        mascotas.add(mascota);
     }
 
     public List<Mascota> listar() {
