@@ -1,0 +1,46 @@
+.root {
+    -fx-font-family: "Arial";
+    -fx-font-size: 14pt;
+    -fx-background-color: #F5F5F5;
+}
+
+.cabecera {
+    -fx-background-color: #2E7D6B;
+    -fx-padding: 12;
+    -fx-alignment: center-left;
+}
+
+.cabecera .label {
+    -fx-text-fill: white;
+}
+
+.titulo {
+    -fx-font-size: 22pt;
+    -fx-font-weight: bold;
+}
+
+.subtitulo {
+    -fx-font-size: 16pt;
+}
+
+.button {
+    -fx-background-color: #2E7D6B;
+    -fx-text-fill: white;
+}
+
+.destacado {
+    -fx-background-color: #F28C28;
+    -fx-text-fill: black;
+}
+
+.table-row-cell:filled:selected {
+    -fx-background-color: #F28C28;
+}
+
+.table-row-cell:filled:selected .text {
+    -fx-fill: black;
+}
+
+.contenido {
+    -fx-padding: 20;
+}
