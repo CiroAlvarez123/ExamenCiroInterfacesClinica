@@ -1,9 +1,9 @@
-package org.example.examencirointerfacesclinica;
+package org.example.examencirointerfacesclinica.controllers;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 
-public class HelloController {
+public class FichaController {
     @FXML
     private Label welcomeText;
 
