@@ -3,10 +3,10 @@ package org.example.examencirointerfacesclinica.controllers;
 import org.example.examencirointerfacesclinica.App;
 import org.example.examencirointerfacesclinica.models.Mascota;
 import org.example.examencirointerfacesclinica.service.MascotaService;
+
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.time.LocalDate;
@@ -27,6 +27,12 @@ public class MainController {
 
     @FXML
     private TableColumn<Mascota, LocalDate> colUltimaVisita;
+
+    @FXML
+    private TextField txtBuscar;
+
+    @FXML
+    private ChoiceBox<String> choiceEspecie;
 
     private final MascotaService service = App.getService();
 
@@ -49,6 +55,30 @@ public class MainController {
                 new PropertyValueFactory<>("ultimaVisita")
         );
 
+        // Opciones del desplegable
+        choiceEspecie.setItems(
+                FXCollections.observableArrayList(
+                        "Todas", "Perro", "Gato", "Conejo", "Ave"
+                )
+        );
+
+        choiceEspecie.setValue("Todas");
+
+        // Escuchar cambios en el campo de búsqueda
+        txtBuscar.textProperty().addListener(
+                (observable, anterior, nuevo) -> {
+                    actualizarListado();
+                }
+        );
+
+        // Escuchar cambios en el desplegable
+        choiceEspecie.getSelectionModel()
+                .selectedItemProperty().addListener(
+                        (observable, anterior, nuevo) -> {
+                            actualizarListado();
+                        }
+                );
+
         actualizarListado();
     }
 
@@ -56,7 +86,10 @@ public class MainController {
 
         tablaMascotas.setItems(
                 FXCollections.observableArrayList(
-                        service.listar()
+                        service.buscar(
+                                txtBuscar.getText(),
+                                choiceEspecie.getValue()
+                        )
                 )
         );
     }

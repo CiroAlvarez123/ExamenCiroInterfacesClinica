@@ -9,7 +9,7 @@ public class Navigation {
 
     public static FXMLLoader cargar(String archivo) {
         return new FXMLLoader(
-                com.cesur.ciro.App.class.getResource("/" + archivo)
+                org.example.examencirointerfacesclinica.App.class.getResource("/" + archivo)
         );
     }
 
@@ -23,12 +23,12 @@ public class Navigation {
         stage.setScene(scene);
 
         scene.getStylesheets().add(
-                com.cesur.ciro.App.class.getResource("/estilos.css").toExternalForm()
+                org.example.examencirointerfacesclinica.App.class.getResource("/estilos.css").toExternalForm()
         );
 
         stage.getIcons().add(
                 new Image(
-                        com.cesur.ciro.App.class.getResource("/logo.png").toExternalForm()
+                        org.example.examencirointerfacesclinica.App.class.getResource("/logo.png").toExternalForm()
                 )
         );
     }

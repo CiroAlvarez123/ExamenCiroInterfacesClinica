@@ -6,6 +6,6 @@ module org.example.examencirointerfacesclinica {
     opens org.example.examencirointerfacesclinica to javafx.fxml;
     exports org.example.examencirointerfacesclinica;
 
-    opens com.cesur.ciro.controllers to javafx.fxml;
-    opens com.cesur.ciro.models to javafx.base;
+    opens org.example.examencirointerfacesclinica.controllers to javafx.fxml;
+    opens org.example.examencirointerfacesclinica.models to javafx.base;
 }
