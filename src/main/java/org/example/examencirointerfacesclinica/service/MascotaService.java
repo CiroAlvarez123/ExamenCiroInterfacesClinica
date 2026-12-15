@@ -81,6 +81,37 @@ public class MascotaService {
         notificarCambio();
     }
 
+    public void registrarVisita(Mascota mascota,
+                                LocalDate fecha,
+                                String motivo,
+                                double importe) {
+
+        if (fecha == null || motivo.trim().isEmpty()) {
+
+            throw new IllegalArgumentException(
+                    "Introduce la fecha y el motivo."
+            );
+        }
+
+        if (!Double.isFinite(importe) || importe < 0) {
+
+            throw new IllegalArgumentException(
+                    "El importe debe ser válido y no negativo."
+            );
+        }
+
+        Visita visita = new Visita(
+                dao.generarIdVisita(),
+                fecha,
+                motivo.trim(),
+                importe
+        );
+
+        dao.guardarVisita(mascota, visita);
+
+        notificarCambio();
+    }
+
     public SimpleIntegerProperty cambiosProperty() {
         return cambios;
     }

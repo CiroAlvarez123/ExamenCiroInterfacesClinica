@@ -10,6 +10,7 @@ public class MascotaDAO {
 
     private List<Mascota> mascotas = new ArrayList<>();
     private int siguienteId = 7;
+    private int siguienteIdVisita = 5;
 
     public MascotaDAO() {
 
@@ -78,6 +79,14 @@ public class MascotaDAO {
     }
     public int proximoId() {
         return siguienteId;
+    }
+
+    public int generarIdVisita() {
+        return siguienteIdVisita++;
+    }
+
+    public void guardarVisita(Mascota mascota, Visita visita) {
+        mascota.addVisita(visita);
     }
 
     public int generarId() {

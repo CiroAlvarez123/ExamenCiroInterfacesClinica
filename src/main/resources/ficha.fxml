@@ -106,6 +106,7 @@
 
             <TableView fx:id="tablaVisitas"
                        prefHeight="180"
+                       minHeight="100"
                        VBox.vgrow="ALWAYS">
 
                 <columns>
@@ -128,6 +129,44 @@
 
             <Label fx:id="lblTotalMascota"
                    styleClass="subtitulo"/>
+
+            <Label text="Registrar nueva visita"
+                   styleClass="subtitulo"/>
+
+            <HBox spacing="15" alignment="CENTER_LEFT">
+
+                <VBox spacing="5">
+
+                    <Label text="Fecha:"/>
+
+                    <DatePicker fx:id="dateVisita"
+                                prefWidth="180"/>
+
+                </VBox>
+
+                <VBox spacing="5">
+
+                    <Label text="Motivo:"/>
+
+                    <TextField fx:id="txtMotivo"
+                               prefWidth="250"/>
+
+                </VBox>
+
+                <VBox spacing="5">
+
+                    <Label text="Importe (€):"/>
+
+                    <TextField fx:id="txtImporte"
+                               prefWidth="120"/>
+
+                </VBox>
+
+            </HBox>
+
+            <Button text="Registrar visita"
+                    styleClass="destacado"
+                    onAction="#registrarVisita"/>
 
         </VBox>
     </center>

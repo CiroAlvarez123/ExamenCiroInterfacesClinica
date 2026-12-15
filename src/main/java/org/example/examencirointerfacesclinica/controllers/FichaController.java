@@ -38,6 +38,15 @@ public class FichaController {
     private TextField txtUltimaVisita;
 
     @FXML
+    private DatePicker dateVisita;
+
+    @FXML
+    private TextField txtMotivo;
+
+    @FXML
+    private TextField txtImporte;
+
+    @FXML
     private TableView<Visita> tablaVisitas;
 
     @FXML
@@ -70,6 +79,7 @@ public class FichaController {
         colImporte.setCellValueFactory(
                 new PropertyValueFactory<>("importe")
         );
+        dateVisita.setValue(LocalDate.now());
     }
 
     public void cargarMascota(Mascota mascota) {
@@ -121,6 +131,42 @@ public class FichaController {
                 "Total facturado: " +
                         service.totalMascota(mascota) + " €"
         );
+    }
+
+    @FXML
+    private void registrarVisita() {
+
+        try {
+
+            double importe = Double.parseDouble(
+                    txtImporte.getText().replace(",", ".")
+            );
+
+            service.registrarVisita(
+                    mascota,
+                    dateVisita.getValue(),
+                    txtMotivo.getText(),
+                    importe
+            );
+
+            actualizarFicha();
+
+            txtMotivo.clear();
+
+            txtImporte.clear();
+
+            dateVisita.setValue(LocalDate.now());
+
+        } catch (NumberFormatException e) {
+
+            Navigation.error(
+                    "Introduce un importe numérico."
+            );
+
+        } catch (IllegalArgumentException e) {
+
+            Navigation.error(e.getMessage());
+        }
     }
 
     @FXML
