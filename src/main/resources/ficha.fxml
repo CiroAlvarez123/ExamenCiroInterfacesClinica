@@ -1,14 +1,150 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0">
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.examencirointerfacesclinica.controllers.FichaController"
+            prefWidth="850"
+            prefHeight="800">
 
-</AnchorPane>
+    <top>
+        <HBox spacing="15" styleClass="cabecera">
+
+            <ImageView fitHeight="64" preserveRatio="true">
+                <image>
+                    <Image url="@logo.png"/>
+                </image>
+            </ImageView>
+
+            <VBox spacing="4">
+
+                <Label text="Clínica Huellas"
+                       styleClass="titulo"/>
+
+            </VBox>
+
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="15" styleClass="contenido">
+
+            <Label text="Ficha de mascota"
+                   styleClass="subtitulo"/>
+
+            <GridPane hgap="15" vgap="10">
+
+                <Label text="ID:"
+                       GridPane.rowIndex="0"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtId"
+                           editable="false"
+                           GridPane.rowIndex="0"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Nombre:"
+                       GridPane.rowIndex="1"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtNombre"
+                           editable="false"
+                           GridPane.rowIndex="1"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Especie:"
+                       GridPane.rowIndex="2"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtEspecie"
+                           editable="false"
+                           GridPane.rowIndex="2"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Fecha de nacimiento:"
+                       GridPane.rowIndex="3"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtNacimiento"
+                           editable="false"
+                           GridPane.rowIndex="3"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Nombre del dueño:"
+                       GridPane.rowIndex="4"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtDueno"
+                           editable="false"
+                           GridPane.rowIndex="4"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Teléfono:"
+                       GridPane.rowIndex="5"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtTelefono"
+                           editable="false"
+                           GridPane.rowIndex="5"
+                           GridPane.columnIndex="1"/>
+
+                <Label text="Última visita:"
+                       GridPane.rowIndex="6"
+                       GridPane.columnIndex="0"/>
+
+                <TextField fx:id="txtUltimaVisita"
+                           editable="false"
+                           GridPane.rowIndex="6"
+                           GridPane.columnIndex="1"/>
+
+            </GridPane>
+
+            <Label text="Historial de visitas"
+                   styleClass="subtitulo"/>
+
+            <TableView fx:id="tablaVisitas"
+                       prefHeight="180"
+                       VBox.vgrow="ALWAYS">
+
+                <columns>
+
+                    <TableColumn fx:id="colFecha"
+                                 text="Fecha"
+                                 prefWidth="180"/>
+
+                    <TableColumn fx:id="colMotivo"
+                                 text="Motivo"
+                                 prefWidth="320"/>
+
+                    <TableColumn fx:id="colImporte"
+                                 text="Importe (€)"
+                                 prefWidth="180"/>
+
+                </columns>
+
+            </TableView>
+
+            <Label fx:id="lblTotalMascota"
+                   styleClass="subtitulo"/>
+
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="15" styleClass="contenido">
+
+            <Button text="Borrar ficha"
+                    styleClass="destacado"
+                    onAction="#borrarFicha"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button text="Cerrar"
+                    onAction="#cerrar"/>
+
+        </HBox>
+    </bottom>
+
+</BorderPane>

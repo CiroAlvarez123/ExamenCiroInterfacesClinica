@@ -1,14 +1,147 @@
 package org.example.examencirointerfacesclinica.controllers;
 
+import org.example.examencirointerfacesclinica.App;
+import org.example.examencirointerfacesclinica.Navigation;
+import org.example.examencirointerfacesclinica.models.Mascota;
+import org.example.examencirointerfacesclinica.models.Visita;
+import org.example.examencirointerfacesclinica.service.MascotaService;
+
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Stage;
+
+import java.time.LocalDate;
 
 public class FichaController {
-    @FXML
-    private Label welcomeText;
 
     @FXML
-    protected void onHelloButtonClick() {
-        welcomeText.setText("Welcome to JavaFX Application!");
+    private TextField txtId;
+
+    @FXML
+    private TextField txtNombre;
+
+    @FXML
+    private TextField txtEspecie;
+
+    @FXML
+    private TextField txtNacimiento;
+
+    @FXML
+    private TextField txtDueno;
+
+    @FXML
+    private TextField txtTelefono;
+
+    @FXML
+    private TextField txtUltimaVisita;
+
+    @FXML
+    private TableView<Visita> tablaVisitas;
+
+    @FXML
+    private TableColumn<Visita, LocalDate> colFecha;
+
+    @FXML
+    private TableColumn<Visita, String> colMotivo;
+
+    @FXML
+    private TableColumn<Visita, Double> colImporte;
+
+    @FXML
+    private Label lblTotalMascota;
+
+    private Mascota mascota;
+
+    private final MascotaService service = App.getService();
+
+    @FXML
+    private void initialize() {
+
+        colFecha.setCellValueFactory(
+                new PropertyValueFactory<>("fecha")
+        );
+
+        colMotivo.setCellValueFactory(
+                new PropertyValueFactory<>("motivo")
+        );
+
+        colImporte.setCellValueFactory(
+                new PropertyValueFactory<>("importe")
+        );
+    }
+
+    public void cargarMascota(Mascota mascota) {
+
+        this.mascota = mascota;
+
+        txtId.setText(
+                String.valueOf(mascota.getId())
+        );
+
+        txtNombre.setText(mascota.getNombre());
+
+        txtEspecie.setText(mascota.getEspecie());
+
+        txtDueno.setText(mascota.getNombreDueno());
+
+        txtTelefono.setText(mascota.getTelefonoDueno());
+
+        if (mascota.getFechaNacimiento() != null) {
+
+            txtNacimiento.setText(
+                    mascota.getFechaNacimiento().toString()
+            );
+        }
+
+        actualizarFicha();
+    }
+
+    private void actualizarFicha() {
+
+        tablaVisitas.setItems(
+                FXCollections.observableArrayList(
+                        mascota.getVisitas()
+                )
+        );
+
+        if (mascota.getUltimaVisita() != null) {
+
+            txtUltimaVisita.setText(
+                    mascota.getUltimaVisita().toString()
+            );
+
+        } else {
+
+            txtUltimaVisita.setText("");
+        }
+
+        lblTotalMascota.setText(
+                "Total facturado: " +
+                        service.totalMascota(mascota) + " €"
+        );
+    }
+
+    @FXML
+    private void borrarFicha() {
+
+        if (Navigation.confirmar(
+                "¿Deseas eliminar a " +
+                        mascota.getNombre() + "?")) {
+
+            service.eliminar(mascota);
+
+            cerrar();
+        }
+    }
+
+    @FXML
+    private void cerrar() {
+
+        Stage stage = (Stage)
+                txtNombre.getScene().getWindow();
+
+        stage.close();
     }
 }

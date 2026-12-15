@@ -12,6 +12,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.stage.Stage;
 import java.io.IOException;
 import java.time.LocalDate;
+import javafx.scene.Parent;
+
 
 public class MainController {
 
@@ -178,6 +180,40 @@ public class MainController {
                 propietario,
                 loader.load(),
                 "Alta de mascota"
+        );
+    }
+
+    @FXML
+    private void abrirFicha() throws IOException {
+
+        Mascota seleccionada =
+                tablaMascotas.getSelectionModel()
+                        .getSelectedItem();
+
+        if (seleccionada == null) {
+
+            Navigation.error("Selecciona una mascota.");
+
+            return;
+        }
+
+        FXMLLoader loader =
+                Navigation.cargar("ficha.fxml");
+
+        Parent root = loader.load();
+
+        FichaController controlador =
+                loader.getController();
+
+        controlador.cargarMascota(seleccionada);
+
+        Stage propietario = (Stage)
+                tablaMascotas.getScene().getWindow();
+
+        Navigation.abrirModal(
+                propietario,
+                root,
+                "Ficha de mascota"
         );
     }
 }

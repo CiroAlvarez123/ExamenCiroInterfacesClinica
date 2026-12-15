@@ -80,6 +80,9 @@
 
                 <Region HBox.hgrow="ALWAYS"/>
 
+                <Button text="Ver ficha"
+                        onAction="#abrirFicha"/>
+
                 <Button text="Añadir"
                         styleClass="destacado"
                         onAction="#abrirAlta"/>
