@@ -29,6 +29,21 @@ public class MainController {
     private TableColumn<Mascota, LocalDate> colUltimaVisita;
 
     @FXML
+    private Label lblPerros;
+
+    @FXML
+    private Label lblGatos;
+
+    @FXML
+    private Label lblConejos;
+
+    @FXML
+    private Label lblAves;
+
+    @FXML
+    private Label lblTotalClinica;
+
+    @FXML
     private TextField txtBuscar;
 
     @FXML
@@ -80,6 +95,17 @@ public class MainController {
                 );
 
         actualizarListado();
+
+        actualizarResumen();
+
+        service.cambiosProperty().addListener(
+                (observable, anterior, nuevo) -> {
+
+                    actualizarListado();
+
+                    actualizarResumen();
+                }
+        );
     }
 
     private void actualizarListado() {
@@ -91,6 +117,28 @@ public class MainController {
                                 choiceEspecie.getValue()
                         )
                 )
+        );
+    }
+    private void actualizarResumen() {
+
+        lblPerros.setText(
+                "Perros: " + service.contarEspecie("Perro")
+        );
+
+        lblGatos.setText(
+                "Gatos: " + service.contarEspecie("Gato")
+        );
+
+        lblConejos.setText(
+                "Conejos: " + service.contarEspecie("Conejo")
+        );
+
+        lblAves.setText(
+                "Aves: " + service.contarEspecie("Ave")
+        );
+
+        lblTotalClinica.setText(
+                "Total facturado: " + service.totalClinica() + " €"
         );
     }
 
@@ -113,8 +161,6 @@ public class MainController {
                         seleccionada.getNombre() + "?")) {
 
             service.eliminar(seleccionada);
-
-            actualizarListado();
         }
     }
 }

@@ -7,7 +7,7 @@
 <BorderPane xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="org.example.examencirointerfacesclinica.controllers.MainController"
             prefWidth="850"
-            prefHeight="550">
+            prefHeight="650">
 
     <top>
         <HBox spacing="15" styleClass="cabecera">
@@ -22,6 +22,9 @@
 
                 <Label text="Clínica Huellas"
                        styleClass="titulo"/>
+
+                <Label text="NOMBRE Y APELLIDOS"/>
+
             </VBox>
 
         </HBox>
@@ -81,5 +84,29 @@
 
         </VBox>
     </center>
+
+    <bottom>
+        <VBox spacing="10" styleClass="contenido">
+
+            <Label text="Resumen de la clínica"
+                   styleClass="subtitulo"/>
+
+            <HBox spacing="20">
+
+                <Label fx:id="lblPerros"/>
+
+                <Label fx:id="lblGatos"/>
+
+                <Label fx:id="lblConejos"/>
+
+                <Label fx:id="lblAves"/>
+
+            </HBox>
+
+            <Label fx:id="lblTotalClinica"
+                   styleClass="subtitulo"/>
+
+        </VBox>
+    </bottom>
 
 </BorderPane>
